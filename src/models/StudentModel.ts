@@ -4,5 +4,6 @@ export interface Students{
     age:number;
     email:string;
     place:string;
+    passwordHash:string;
 
 }

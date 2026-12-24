@@ -1,8 +1,33 @@
 import type { Students } from "../models/StudentModel";
+import bcrypt from "bcrypt";
+
 
 class StudentService {
 
     private students: Students[] = [];
+
+    async signup(student:Students):Promise<void>{
+
+        const hashedPassword = await bcrypt.hash(student.passwordHash,10);
+
+         const newStudent = {
+            ...student,
+            passwordHash:hashedPassword
+         };
+
+         this.students.push(newStudent)
+
+
+    }
+
+
+
+
+
+
+
+
+
 
     addStudent(student:Students):void {
         this.students.push(student)
