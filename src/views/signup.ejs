@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,102 +11,303 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            padding: 20px;
         }
 
         .signup-container {
+            width: 100%;
+            max-width: 420px;
             background: white;
-            width: 400px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 15px;
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 10px;
-            color: #1e293b;
+            color: #243b55;
+            font-size: 28px;
+            margin-bottom: 8px;
         }
 
-        p {
+        .subtitle {
             text-align: center;
-            color: #64748b;
-            margin-bottom: 25px;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 15px;
+            padding: 13px 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
         }
 
-        button {
+        input:focus {
+            border-color: #243b55;
+            box-shadow: 0 0 5px rgba(36, 59, 85, 0.2);
+        }
+
+        .signup-btn {
             width: 100%;
-            padding: 12px;
-            background: #2563eb;
+            padding: 14px;
+            background: linear-gradient(135deg, #243b55, #141e30);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 9px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
         }
 
-        button:hover {
-            background: #1d4ed8;
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(20, 30, 48, 0.25);
         }
 
         .login-link {
-            margin-top: 20px;
+            text-align: center;
+            margin-top: 25px;
             font-size: 14px;
+            color: #777;
         }
 
         .login-link a {
-            color: #2563eb;
+            color: #243b55;
+            font-weight: 600;
             text-decoration: none;
         }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .signup-container {
+                padding: 30px 22px;
+            }
+        }
     </style>
+
 </head>
 
 <body>
 
     <div class="signup-container">
 
+        <div class="logo">🎓</div>
+
         <h1>Student Signup</h1>
-        <p>Create your student account</p>
 
-        <form action="/students/signup" method="POST">
+        <p class="subtitle">Create your student account</p>
 
-            <input type="text" name="name" placeholder="Full Name" required>
+        <form action="/students/signup" method="POST" id="signupForm" novalidate>
 
-            <input type="email" name="email" placeholder="Email Address" required>
+            <div class="input-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your full name" required>
+            </div>
 
-            <input type="number" name="age" placeholder="Age" required>
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter your email" required>
+            </div>
 
-            <input type="text" name="place" placeholder="Place" required>
+            <div class="input-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age"
+                    placeholder="Enter your age" min="1" required>
+            </div>
 
-            <input type="password" name="password" placeholder="Password" required>
+            <div class="input-group">
+                <label for="place">Place</label>
+                <input type="text" id="place" name="place"
+                    placeholder="Enter your place" required>
+            </div>
 
-            <button type="submit">Create Account</button>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                    placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="signup-btn">
+                Create Account
+            </button>
 
         </form>
 
         <div class="login-link">
             Already have an account?
-            <a href="/student/signin">Sign In</a>
+            <a href="/students/login">Sign In</a>
         </div>
 
     </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        const form = document.getElementById("signupForm");
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const age = document.getElementById("age").value;
+            const place = document.getElementById("place").value.trim();
+            const password = document.getElementById("password").value;
+
+
+            // CHECK ALL FIELDS
+
+if (
+    name === "" ||
+    email === "" ||
+    age === "" ||
+    place === "" ||
+    password === ""
+) {
+    Swal.fire("Error!", "All fields are required", "error");
+    return;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+            // NAME VALIDATION
+
+            const namePattern = /^[a-zA-Z]+(?: [a-zA-Z]+)*$/;
+
+            if (name === "") {
+                Swal.fire("Error!", "Please enter your full name", "error");
+                return;
+            }
+
+            if (!namePattern.test(name)) {
+                Swal.fire("Error!", "Name must contain letters only", "error");
+                return;
+            }
+
+
+            // EMAIL VALIDATION
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                Swal.fire("Error!", "Please enter a valid email address", "error");
+                return;
+            }
+
+
+            // AGE VALIDATION
+
+            if (age === "" || !Number.isInteger(Number(age)) || Number(age) <= 0) {
+                Swal.fire("Error!", "Please enter a valid age", "error");
+                return;
+            }
+
+
+        
+            //  PLACE VALIDATION
+
+const placePattern = /^[a-zA-Z]+(?: [a-zA-Z]+)*$/;
+
+if (place === "") {
+
+    Swal.fire("Error!", "Please enter your place", "error");
+    return;
+
+}
+
+if (!placePattern.test(place)) {
+
+    Swal.fire("Error!", "Place must contain letters only", "error");
+    return;
+
+}
+
+
+
+
+
+    
+
+
+
+            // PASSWORD VALIDATION
+
+            if (password.length < 8) {
+                Swal.fire("Error!", "Password must contain at least 8 characters", "error");
+                return;
+            }
+
+
+            // SUCCESS ALERT
+
+            Swal.fire({
+                title: "Success!",
+                text: "Validation completed successfully!",
+                icon: "success",
+                confirmButtonText: "Continue"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

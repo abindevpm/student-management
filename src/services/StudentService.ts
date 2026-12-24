@@ -1,82 +1,127 @@
+import Student from "../models/StudentModel";
 import type { Students } from "../models/StudentModel";
 import bcrypt from "bcrypt";
 
-
 class StudentService {
 
-    private students: Students[] = [];
+    
+    async signup(student: Students): Promise<void> {
 
-    async signup(student:Students):Promise<void>{
+        const hashedPassword = await bcrypt.hash(student.passwordHash, 10);
 
-        const hashedPassword = await bcrypt.hash(student.passwordHash,10);
-
-         const newStudent = {
+        await Student.create({
             ...student,
-            passwordHash:hashedPassword
-         };
-
-         this.students.push(newStudent)
-
-
+            passwordHash: hashedPassword
+        });
     }
 
 
 
+//     async login(email:string,password:string):Promise<Students | null>{
+
+//         const student = await Student.findOne({email});
+
+//         if(!student){
+//             return {
+//                 status:"email_not _found"
+//             }
+//         }
+
+//         const isPasswordCorrect = await bcrypt.compare(
+//             password,
+//             student.passwordHash
+//         );
+
+//         if(!isPasswordCorrect){
+//             return {
+//                 status:"incorrect password"
+//             }
+//         }
+
+//    return {
+//     status:"success",
+//     student:student.toObject()
+//    }
+
+//     }
 
 
 
 
+async login(email: string, password: string): Promise<Students | null> {
 
+    const student = await Student.findOne({ email });
 
-
-    addStudent(student:Students):void {
-        this.students.push(student)
+    if (!student) {
+        return null;
     }
 
-    getAllStudents():Students[]{
-        return this.students
+    const isPasswordCorrect = await bcrypt.compare(
+        password,
+        student.passwordHash
+    );
+
+    if (!isPasswordCorrect) {
+        return null;
     }
 
-    getStudentById(id:number):Students | undefined{
-        return this.students.find(student=>student.id === id);
+    return student;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    async addStudent(student: Students): Promise<void> {
+
+        await Student.create(student);
     }
 
-    updateStudent(id:number,updatedStudent:Students):boolean{
-        const index = this.students.findIndex(student=>student.id === id);
+    
+    async getAllStudents(): Promise<Students[]> {
 
+        return await Student.find();
+    }
 
-         if(index === -1){
-            return false
-         }
+    
+    async getStudentById(id: number): Promise<Students | null> {
 
-         this.students[index] = updatedStudent
-
-         return true
-
+        return await Student.findOne({ id });
     }
 
 
-    deleteStudent(id:number):boolean{
+    async updateStudent(id: number, updatedStudent: Partial<Students>): Promise<boolean> {
 
-        const index = this.students.findIndex(student=>student.id === id);
+        const result = await Student.findOneAndUpdate(
+            { id },
+            { $set: updatedStudent },
+            { new: true }
+        );
 
-         if(index === -1){
-            return false
-         }
-
-         this.students.splice(index,1)
-
-         return true
-
+        return result !== null;
     }
 
 
+    async deleteStudent(id: number): Promise<boolean> {
 
+        const result = await Student.findOneAndDelete({ id });
 
- 
-
-
-
+        return result !== null;
+    }
 }
 
 export default StudentService;

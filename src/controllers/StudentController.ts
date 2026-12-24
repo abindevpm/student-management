@@ -11,29 +11,35 @@ class StudentController {
      }
 
 
+     
+async login(email: string, password: string): Promise<Students | null> {
+    return await this.studentServices.login(email, password);
+}
 
 
 
-    addStudent(student:Students):void{
-        this.studentServices.addStudent(student)
+
+   async addStudent(student:Students):Promise<void>{
+       await this.studentServices.addStudent(student)
     }
 
-    getAllStudents():Students[]{
-        return this.studentServices.getAllStudents();
+    async getAllStudents():Promise<Students[]>{
+        return await this.studentServices.getAllStudents();
     }
 
-    getStudentById(id:number):Students | undefined {
-        return this.studentServices.getStudentById(id)
+   async getStudentById(id:number): Promise< Students | null > {
+        return await this.studentServices.getStudentById(id)
     }
 
-    updateStudent(id:number,updatedStudent:Students):boolean{
-        return this.studentServices.updateStudent(id,updatedStudent)
-    }
+    async updateStudent(id: number, updatedStudent: Partial<Students>): Promise<boolean> {
+    return await this.studentServices.updateStudent(id, updatedStudent);
+}
 
+ 
+async deleteStudent(id: number): Promise<boolean> {
+    return await this.studentServices.deleteStudent(id);
+}
 
-    deleteStudent(id:number):boolean {
-        return this.studentServices.deleteStudent(id)
-    }
 
 
 
